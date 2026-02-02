@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useNavigate } from 'react-router-dom';
 import SEO from '../SEO';
 
 const FAQ = () => {
+  const navigate = useNavigate();
   const [openIndex, setOpenIndex] = useState(null);
 
   const faqs = [
@@ -118,12 +120,12 @@ const FAQ = () => {
         <p className="text-gray-300 mb-8">
           If you didn't find your answer here, feel free to reach out to us directly.
         </p>
-        <a
-          href="#"
+        <button
+          onClick={() => navigate('/contact')}
           className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition-colors"
         >
           Contact Us
-        </a>
+        </button>
       </section>
       </div>
       </>

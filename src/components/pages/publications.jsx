@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { FileText, ExternalLink, Code, AlertCircle, Loader, Search, Grid, List } from "lucide-react";
+import { useNavigate } from 'react-router-dom';
 import useFirebaseData from '../extra/usefb.js';
 import SEO from '../SEO';
 
@@ -95,6 +96,7 @@ const HuggingFaceLogo = ({ className = "h-4 w-4" }) => (
 );
 
 const Publications = () => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('grid'); // 'grid' or 'list'
   
@@ -503,7 +505,7 @@ const Publications = () => {
               Visit Our HuggingFace Hub
               <ExternalLink className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
             </a>
-            <button className="px-6 py-3 border border-gray-600 bg-gray-800/50 text-gray-300 rounded-lg hover:bg-gray-700/50 hover:text-white transition">
+            <button onClick={() => navigate('/contact')} className="px-6 py-3 border border-gray-600 bg-gray-800/50 text-gray-300 rounded-lg hover:bg-gray-700/50 hover:text-white transition">
               Contact Us
             </button>
           </div>

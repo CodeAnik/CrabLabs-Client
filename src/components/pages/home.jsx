@@ -1,9 +1,11 @@
 import React from 'react';
 import { ArrowRight, FlaskConical, Database, Cpu, Lightbulb, FileText, CheckCircle2, Shield, Timer, Sparkles } from 'lucide-react';
 import { useEffect } from "react";
+import { useNavigate } from 'react-router-dom';
 import SEO from '../SEO';
 
 const Home = () => {
+  const navigate = useNavigate();
   const services = [
     {
       icon: FlaskConical,
@@ -220,10 +222,10 @@ const Home = () => {
               CRAB Lab conducts cutting-edge computational research in Bengali NLP, multimodal AI, safety systems, and enterprise solutions. Open science, published research, production-ready systems.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <button className="px-6 py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition flex items-center gap-2">
+              <button onClick={() => navigate('/contact')} className="px-6 py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition flex items-center gap-2">
                 Collaborate With Us <ArrowRight className="h-4 w-4" />
               </button>
-              <button className="px-6 py-3 border border-gray-600 rounded-lg hover:bg-gray-800/30 transition text-gray-300">
+              <button onClick={() => navigate('/publications')} className="px-6 py-3 border border-gray-600 rounded-lg hover:bg-gray-800/30 transition text-gray-300">
                 Explore Research
               </button>
             </div>

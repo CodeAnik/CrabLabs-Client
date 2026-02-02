@@ -1,9 +1,11 @@
 import React from 'react';
 import { Globe, Users, Zap, BookOpen, Award, Share2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import SEO from '../SEO';
 import { aboutCRAB, whatWeOffer } from '../../content/about';
 
 const About = () => {
+  const navigate = useNavigate();
   return (
     <>
       <SEO 
@@ -131,9 +133,9 @@ const About = () => {
               Whether you're interested in partnerships, research collaboration, or learning more about our work, we'd love to hear from you.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="/contact" className="px-6 py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition">
+              <button onClick={() => navigate('/contact')} className="px-6 py-3 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 transition">
                 Get in Touch
-              </a>
+              </button>
               <a href="/projects" className="px-6 py-3 border border-gray-600 rounded-lg hover:bg-gray-800/30 transition text-gray-300">
                 Explore Our Work
               </a>
